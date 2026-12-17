@@ -1,18 +1,13 @@
 name: npm-publish
 
-# 发布方式二选一：
-#   1) 在 GitHub 上创建 Release（推荐，会带上 npm provenance）；
-#   2) 手动触发本 workflow。
-#
-# 前置：仓库 Settings → Secrets and variables → Actions 里配置 NPM_TOKEN
-# （npm 的 Automation token，需对该包名有 publish 权限）。
-#
-# 没配 NPM_TOKEN 时不会报红：publish 那一步会被跳过，只在日志里说明原因，
-# 这样「先建 Release 打版本、之后再加 token」的顺序也是安全的。
+# 发布方式：推送至 main（发布 next）或推送 v* tag（通过 OIDC 可信发布正式版）；
+# 也可保留 NPM_TOKEN Secret 作为兜底。
 
 on:
-  release:
-    types: [published]
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -33,14 +28,15 @@ jobs:
   publish:
     name: Publish to npm
     needs: "quality"
+    if: >-
+      github.event_name == 'push' &&
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     permissions:
       contents: write
       id-token: write
     uses: dsh-plugins/dsh-npm-publish/.github/workflows/npm-publish.yml@main
     with:
       node-version: "24"
-      release-mode: "release"
-      skip-without-token: true
       install-command: ""
       prepare-command: ":"
       publish-flags: "--provenance --access public"
