@@ -55,7 +55,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zhishengplus/dsh-image-annotate.git"
+    "url": "git+https://github.com/dsh-plugins/dsh-image-annotate.git"
   },
   "homepage": "https://github.com/zhishengplus/dsh-image-annotate",
   "bugs": {
