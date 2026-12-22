@@ -47,8 +47,13 @@
         position: fixed;
         inset: 0;
         z-index: 100;
-        display: grid;
-        place-items: center;
+      }
+      .lb-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
       .lb-mask {
         position: absolute;
@@ -176,6 +181,8 @@
         backdrop.setAttribute("role", "dialog");
         backdrop.setAttribute("aria-modal", "true");
         backdrop.setAttribute("aria-label", "image preview");
+        const stage = document.createElement("div");
+        stage.className = "lb-stage";
         const mask = document.createElement("div");
         mask.className = "lb-mask";
         mask.setAttribute("aria-hidden", "true");
@@ -189,9 +196,10 @@
         close.textContent = "×";
         close.addEventListener("click", () => backdrop.remove());
         mask.addEventListener("mousedown", () => backdrop.remove());
-        backdrop.appendChild(mask);
-        backdrop.appendChild(img);
-        backdrop.appendChild(close);
+        stage.appendChild(mask);
+        stage.appendChild(img);
+        stage.appendChild(close);
+        backdrop.appendChild(stage);
         document.body.appendChild(backdrop);
         return backdrop;
       };

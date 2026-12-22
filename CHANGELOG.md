@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+* **DSH 0.3 lightbox compatibility.** DSH 0.3 wraps the preview image and close
+  button in a `stage` div, so the annotate button no longer attached. Detect the
+  image as a direct child or one level under the dialog, and use the nested close
+  button when closing after delivery. The fixture and end-to-end selectors now
+  mirror the new DOM.
+
 ## 0.1.1 — 2026-10-10
 
 * **Locale-independent test hooks.** Every toolbar control now carries a stable `data-dsa-*`

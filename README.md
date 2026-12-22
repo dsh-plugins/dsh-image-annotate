@@ -119,7 +119,7 @@
 <details>
 <summary><b>它是怎么工作的</b></summary>
 
-- **预览识别**：只认一个稳定特征 —— body 之下、`div[role="dialog"][aria-modal="true"]` 且**直接子元素里有 `<img>`** 的节点（即 `dsh-client-ui-primitives` 的 `ImageLightbox`）。用节流后的 `MutationObserver` 扫描：预览出现即挂载，移除即销毁。
+- **预览识别**：只认一个稳定特征 —— body 之下、`div[role="dialog"][aria-modal="true"]` 且其直接子元素或其中一层 `div` 里有 `<img>` 的节点（即 `dsh-client-ui-primitives` 的 `ImageLightbox`：DSH 0.3 把图片放进了 `stage` 容器）。用节流后的 `MutationObserver` 扫描：预览出现即挂载，移除即销毁。
 - **坐标系统**：所有笔迹以**原图像素**存储。叠加显示时按显示尺寸缩放，导出时按原图尺寸绘制 —— 1909×1231 的截图在 1427×920 的预览里怎么画、怎么拖，导出的 PNG 就是 1909×1231 的同一位置。
 - **编辑模型**：笔迹是普通对象（`{tool, color, points[], x, y, fontSize, textWidth…}`）。选中 / 移动 / 缩放 / 改字都是对对象求值后整帧重绘；拖动时每帧从「按下瞬间的快照 + 位移」重算而不是累加，避免漂移。
 - **投递到输入框**：把「原图 + 笔迹」合成为 PNG（`File`），再向 Lexical 输入框（`[data-composer-input]`）派发一个**带该文件的合成 `paste` 事件** —— 也就是用户自己粘贴截图走的那条路。失败依次退回：document 级 `drop` → 剪贴板（提示 `Ctrl+V`）→ 下载 PNG。
