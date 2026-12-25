@@ -125,7 +125,7 @@ def main(url: str) -> int:
         lightbox_info = page.evaluate(
             """() => {
                 const d = document.querySelector('body > div[role="dialog"][aria-modal="true"]');
-                const img = d.querySelector(':scope > img');
+                const img = d.querySelector(':scope > img') || d.querySelector(':scope > div > img');
                 const r = img.getBoundingClientRect();
                 return { natural: [img.naturalWidth, img.naturalHeight], src: img.src.slice(0, 32),
                          rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)] };
@@ -150,7 +150,8 @@ def main(url: str) -> int:
 
         geom = page.evaluate(
             """() => {
-                const img = document.querySelector('body > div[role="dialog"][aria-modal="true"] > img').getBoundingClientRect();
+                const dialog = document.querySelector('body > div[role="dialog"][aria-modal="true"]');
+                const img = (dialog.querySelector(':scope > img') || dialog.querySelector(':scope > div > img')).getBoundingClientRect();
                 const c = document.querySelector('.dsa-canvas').getBoundingClientRect();
                 return { img: [img.x, img.y, img.width, img.height], canvas: [c.x, c.y, c.width, c.height] };
             }"""
