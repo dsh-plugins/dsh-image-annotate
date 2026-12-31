@@ -47,7 +47,7 @@
 | 🔤 **文字是对象** | 双击直接改内容（不会多出一层）；文字工具下也能直接拖走已确定的文字框 |
 | 🎨 **原生外观** | 工具条、按钮、提示、选中框全部用 DSH 设计 token 拼，浅色深色自动跟随 |
 | 📨 **一键进输入框** | 合成原分辨率的 PNG，走的是 composer 自己的粘贴通道；失败还有拖放 / 剪贴板 / 下载三级兜底 |
-| 🪶 **零依赖 · 无构建** | 不 import 任何 `@deepseek-ai/*`，不需要 dsh-loader，也没有打包产物 —— npm 包里就 4 个文件 |
+| 🪶 **零依赖 · 无构建** | 不 import 任何 `@deepseek-ai/*`，也没有打包产物 —— npm 包里就 4 个文件 |
 | 🖼 **支持多种来源** | 消息里的截图、输入框里的草稿图、工具返回的图片，都是同一个预览，同一个画笔 |
 
 <h3 align="center">🚀 30 秒上手</h3>
@@ -111,7 +111,7 @@
 | | 做法 | 好处 |
 | :-- | :-- | :-- |
 | **不改宿主** | 不注册 slot、不动 React 树，只在预览 DOM 上叠一层自己的 canvas + 工具条，预览一关整层消失 | 不和官方 UI 抢状态，也不怕重渲染 |
-| **不依赖内部包** | 不 `import` 任何 `@deepseek-ai/*`、不注入 dsh 服务、不需要 `dsh-loader` | 官方改内部 API / 改包名都影响不到它 |
+| **不依赖内部包** | 不 `import` 任何 `@deepseek-ai/*`、不注入 dsh 服务 | 官方改内部 API / 改包名都影响不到它 |
 | **不需要构建** | 浏览器半区就是一个手写的 `window.__ModuleLoader__.load` 工厂（`lib/client.js`），没有 tsdown / rollup 产物 | 改完即生效（client-modules 按 mtime 做 HMR），包里只有 4 个文件 |
 
 </details>
@@ -181,7 +181,7 @@ dsh plugin --profile <PROFILE> add link:/path/to/dsh-image-annotate
 | :-- | :-- |
 | 实测 dsh 版本 | `0.2.0-rc.2`（插件只依赖预览的 DOM 契约，理论上对后续版本也较稳） |
 | Node | ≥ 20（仅仓库脚本需要；插件本身跑在浏览器里） |
-| 依赖 | **零**：无 `@deepseek-ai/*`、无 `dsh-loader`、无第三方运行时 |
+| 依赖 | **零**：无 `@deepseek-ai/*`、无第三方运行时 |
 
 <h3 align="center">🗺 路线图</h3>
 

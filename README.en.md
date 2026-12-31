@@ -47,7 +47,7 @@ This plugin turns that into two seconds: **open the image → circle it → type
 | 🔤 **Text is an object** | Double-click to rewrite it (no duplicate layer); the Text tool can drag a placed label directly |
 | 🎨 **Native look** | Toolbar, buttons, toasts and selection chrome are built from DSH design tokens; light and dark themes just work |
 | 📨 **One click into the composer** | Flattened at original resolution and handed to the composer's own paste channel; falls back to drop → clipboard → download |
-| 🪶 **Zero deps, no build** | No `@deepseek-ai/*` import, no `dsh-loader`, no bundler output — the npm tarball is 4 files |
+| 🪶 **Zero deps, no build** | No `@deepseek-ai/*` import, no bundler output — the npm tarball is 4 files |
 | 🖼 **Works on every preview** | Screenshots in the conversation, draft attachments, tool-result images — same preview, same pen |
 
 <h3 align="center">🚀 Quick start</h3>
@@ -111,7 +111,7 @@ The whole toolbar is assembled from DSH design tokens — no second visual langu
 | | What it does | Why it helps |
 | :-- | :-- | :-- |
 | **Doesn't touch the host** | No slot registration, no React tree surgery — it overlays its own canvas + toolbar on the preview DOM and removes both when the preview closes | No state fights with the official UI, immune to re-renders |
-| **Doesn't depend on internals** | No `@deepseek-ai/*` import, no injected dsh service, no `dsh-loader` needed | Internal renames or API changes can't break it |
+| **Doesn't depend on internals** | No `@deepseek-ai/*` import, no injected dsh service | Internal renames or API changes can't break it |
 | **Doesn't need a build** | The browser half is a hand-written `window.__ModuleLoader__.load` factory (`lib/client.js`) — no tsdown/rollup output | Edit and reload (client-modules HMR keys on mtime); the tarball is 4 files |
 
 </details>
@@ -181,7 +181,7 @@ Uninstall: remove the folder from the profile's `node_modules` and drop the line
 | :-- | :-- |
 | Verified against | dsh `0.2.0-rc.2` (the plugin only relies on the preview's DOM contract, so it should survive most upgrades) |
 | Node | ≥ 20 (repository scripts only — the plugin itself runs in the browser) |
-| Dependencies | **none**: no `@deepseek-ai/*`, no `dsh-loader`, no third-party runtime |
+| Dependencies | **none**: no `@deepseek-ai/*`, no third-party runtime |
 
 <h3 align="center">🗺 Roadmap</h3>
 
